@@ -1,0 +1,276 @@
+{
+  "users": [
+    "adi_dev",
+    "agus_coder",
+    "akbar_tech",
+    "andika",
+    "bagas",
+    "bima_code",
+    "dimas",
+    "doni_dev",
+    "farhan",
+    "fauzan",
+    "galih",
+    "hasan",
+    "ilham",
+    "joko",
+    "kevin",
+    "rizky",
+    "satria",
+    "wahyu",
+    "yoga",
+    "zidan"
+  ],
+  "products": [
+    {
+      "id": 1,
+      "name": "Stiker Pack Basic",
+      "price": 10000
+    },
+    {
+      "id": 2,
+      "name": "Avatar Frame Neon",
+      "price": 20000
+    },
+    {
+      "id": 3,
+      "name": "Badge Kreator",
+      "price": 30000
+    },
+    {
+      "id": 4,
+      "name": "Tema Chat Gelap",
+      "price": 40000
+    },
+    {
+      "id": 5,
+      "name": "Boost Post 24 Jam",
+      "price": 50000
+    },
+    {
+      "id": 6,
+      "name": "Paket Emoji Eksklusif",
+      "price": 60000
+    },
+    {
+      "id": 7,
+      "name": "Banner Profil Premium",
+      "price": 70000
+    },
+    {
+      "id": 8,
+      "name": "Voucher Diskon Toko",
+      "price": 80000
+    },
+    {
+      "id": 9,
+      "name": "Efek Story Glitch",
+      "price": 90000
+    },
+    {
+      "id": 10,
+      "name": "Username Kustom",
+      "price": 100000
+    },
+    {
+      "id": 11,
+      "name": "Boost Post 3 Hari",
+      "price": 110000
+    },
+    {
+      "id": 12,
+      "name": "Paket Filter Kamera",
+      "price": 120000
+    },
+    {
+      "id": 13,
+      "name": "Kaos Z-App Logo",
+      "price": 130000
+    },
+    {
+      "id": 14,
+      "name": "Lanyard Z-App",
+      "price": 140000
+    },
+    {
+      "id": 15,
+      "name": "Topi Z-App",
+      "price": 150000
+    },
+    {
+      "id": 16,
+      "name": "Mug Z-App",
+      "price": 160000
+    },
+    {
+      "id": 17,
+      "name": "Tote Bag Z-App",
+      "price": 170000
+    },
+    {
+      "id": 18,
+      "name": "Hoodie Z-App Basic",
+      "price": 180000
+    },
+    {
+      "id": 19,
+      "name": "Power Bank 5000mAh",
+      "price": 190000
+    },
+    {
+      "id": 20,
+      "name": "Hoodie Z-App Premium",
+      "price": 200000
+    },
+    {
+      "id": 21,
+      "name": "TWS Earbuds Z-Pods",
+      "price": 210000
+    },
+    {
+      "id": 22,
+      "name": "Tripod Mini Kreator",
+      "price": 220000
+    },
+    {
+      "id": 23,
+      "name": "Ring Light 10 Inci",
+      "price": 230000
+    },
+    {
+      "id": 24,
+      "name": "Mic Clip-On Wireless",
+      "price": 240000
+    },
+    {
+      "id": 25,
+      "name": "Webcam Full HD",
+      "price": 250000
+    },
+    {
+      "id": 26,
+      "name": "Keyboard Mekanik Mini",
+      "price": 260000
+    },
+    {
+      "id": 27,
+      "name": "Mouse Gaming Z-Click",
+      "price": 270000
+    },
+    {
+      "id": 28,
+      "name": "Headset Z-Sound",
+      "price": 280000
+    },
+    {
+      "id": 29,
+      "name": "Speaker Bluetooth Z-Beat",
+      "price": 290000
+    },
+    {
+      "id": 30,
+      "name": "Paket Starter Kreator",
+      "price": 300000
+    },
+    {
+      "id": 31,
+      "name": "Smartwatch Z-Fit",
+      "price": 310000
+    },
+    {
+      "id": 32,
+      "name": "Kursus Konten Kreator",
+      "price": 320000
+    },
+    {
+      "id": 33,
+      "name": "Tripod Studio Pro",
+      "price": 330000
+    },
+    {
+      "id": 34,
+      "name": "Softbox Lighting Kit",
+      "price": 340000
+    },
+    {
+      "id": 35,
+      "name": "Mic USB Condenser",
+      "price": 350000
+    },
+    {
+      "id": 36,
+      "name": "Gimbal HP Z-Steady",
+      "price": 360000
+    },
+    {
+      "id": 37,
+      "name": "Backdrop Studio Set",
+      "price": 370000
+    },
+    {
+      "id": 38,
+      "name": "Keyboard Mekanik Z-Pro",
+      "price": 380000
+    },
+    {
+      "id": 39,
+      "name": "Monitor Portable 14 Inci",
+      "price": 390000
+    },
+    {
+      "id": 40,
+      "name": "Paket Podcast Starter",
+      "price": 400000
+    },
+    {
+      "id": 41,
+      "name": "Action Cam Z-Cam",
+      "price": 410000
+    },
+    {
+      "id": 42,
+      "name": "Headphone Studio Z-Mix",
+      "price": 420000
+    },
+    {
+      "id": 43,
+      "name": "Webcam 4K Z-Vision",
+      "price": 430000
+    },
+    {
+      "id": 44,
+      "name": "Drone Mini Z-Fly",
+      "price": 440000
+    },
+    {
+      "id": 45,
+      "name": "Paket Live Streaming",
+      "price": 450000
+    },
+    {
+      "id": 46,
+      "name": "Tablet Gambar Z-Draw",
+      "price": 460000
+    },
+    {
+      "id": 47,
+      "name": "Lampu Studio LED Pro",
+      "price": 470000
+    },
+    {
+      "id": 48,
+      "name": "Audio Interface Z-Rec",
+      "price": 480000
+    },
+    {
+      "id": 49,
+      "name": "Paket Studio Rumahan",
+      "price": 490000
+    },
+    {
+      "id": 50,
+      "name": "Z-App Creator Bundle",
+      "price": 500000
+    }
+  ]
+}
