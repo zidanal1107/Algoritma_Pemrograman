@@ -5,8 +5,11 @@ public class InterpolationSearch {
         int low = 0;
         int high = data.length-1;
 
+        int i = 0;
         while (low <= high && target >= data[low] && target <= data[high]) {
             int middle = low + ((target-data[low]) * (high - low)) / (data[high] - data[low]);
+            i++;
+            System.out.println(i);
             if (data[middle] == target) {
                 return middle;
             } else if (data[middle] < target) {
@@ -18,8 +21,8 @@ public class InterpolationSearch {
         return -1;
     }
     public static void main(String[] args) {
-        int[] data = {1,2,3,4,5,6,7,8,9,15,18,40,50,55,60};
-        int target = 4;
+        int[] data = {3,9,11,12,15,17,23,31,35};
+        int target = 15;
 
         int result = interpolationSearch(data,target);
 

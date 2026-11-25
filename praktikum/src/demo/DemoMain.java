@@ -137,8 +137,8 @@ public class DemoMain {
         int i = 0;
         System.out.printf("Data %s:\n",title);
         for (T n : data) {
-            System.out.printf("%2d. %-14s", i, "[" + n + "]");
             i++;
+            System.out.printf("%2d. %-14s", i, "[" + n + "]");
             if (i % 5 == 0) System.out.println();
         }
         System.out.println();
