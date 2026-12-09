@@ -3,14 +3,8 @@ package demo;
 import com.fasterxml.jackson.databind.JsonNode;
 import demo.data.GetData;
 import demo.data.GetData4;
-import demo.module1.BubbleSort;
-import demo.module1.SelectionSort;
-import demo.module2.InsertionSort;
-import demo.module2.ShellSort;
-import demo.module3.MergeSort;
-import demo.module3.QuickSort;
 import demo.module4.BinarySearch;
-import demo.module4.InterpolationSearch;
+import demo.module5.GreedyCoinChange;
 
 import java.util.Arrays;
 import java.util.InputMismatchException;
@@ -21,128 +15,6 @@ public class DemoMain {
     static String[] name;
     static int[] products;
     static String[] users;
-
-    static void OptionSort(Scanner in, String sortOrder) {
-        BubbleSort bs = new BubbleSort();
-        SelectionSort ss = new SelectionSort();
-        InsertionSort is = new InsertionSort();
-        ShellSort shs = new ShellSort();
-        MergeSort ms = new MergeSort();
-        QuickSort qs = new QuickSort();
-
-        System.out.printf("--- %s Menu ---\n", sortOrder);
-        System.out.println("1. Bubble sort.\n2. Selection sort.\n3. Insertion sort.\n4. Shell sort.\n5. Merge sort.\n6. Quick sort.");
-        System.out.print("Enter choice: ");
-        int optionAs = in.nextInt();
-        in.nextLine();
-
-        if (sortOrder.equals("Ascending")) {
-            switch (optionAs) {
-                case 1 -> bs.Ascending(data, name);
-                case 2 -> ss.Ascending(data, name);
-                case 3 -> is.Ascending(data, name);
-                case 4 -> shs.Ascending(data, name);
-                case 5 -> ms.Ascending(data, name);
-                case 6 -> qs.Ascending(data, name);
-                default -> System.out.println("Invalid choice");
-            }
-        } else {
-            switch (optionAs) {
-                case 1 -> bs.Descending(data, name);
-                case 2 -> ss.Descending(data, name);
-                case 3 -> is.Descending(data, name);
-                case 4 -> shs.Descending(data, name);
-                case 5 -> ms.Descending(data, name);
-                case 6 -> qs.Descending(data, name);
-                default -> System.out.println("Invalid choice");
-            }
-        }
-    }
-
-    static void OptionSearch(Scanner in, JsonNode datas) {
-        System.out.println("\n--- Menu Search ---");
-        System.out.println("1. Binary search\n2. Interpolation search");
-        System.out.print("Enter choice: ");
-        int choiceSrc = in.nextInt();
-        in.nextLine();
-
-        System.out.println("\n--- Menu Search ---");
-        System.out.println("1. Users\n2. Products");
-        System.out.print("Enter choice: ");
-        int choiceN = in.nextInt();
-        in.nextLine();
-
-        if (choiceSrc == 1) {
-            if (choiceN == 1) {
-                printData("users",users);
-                System.out.print("Enter username to search: ");
-                String target = in.nextLine();
-                target = target.toLowerCase();
-                int index = BinarySearch.searchString(users, target);
-                if (index < 0) {
-                    System.out.println("\nUser not found\n");
-                } else {
-                    System.out.println(" | "+datas.get("users").get(index) + " at index " + index+"\n");
-                }
-            } else if (choiceN == 2) {
-                printData("products", Arrays.stream(products).boxed().toArray(Integer[]::new));
-                System.out.print("Enter product price to search: ");
-                int target = in.nextInt();
-                in.nextLine();
-                int index = BinarySearch.searchInt(products, target);
-                if (index < 0) {
-                    System.out.println("\nProduct not found"+index+"\n");
-                } else {
-                    System.out.println(
-                            "\nId     : " + datas.get("products").get(index).get("id") +
-                                    "\nName   : " + datas.get("products").get(index).get("name") +
-                                    "\nPrice  : " + datas.get("products").get(index).get("price") +
-                                    "\nAt index " + index+"\n"
-                    );
-                }
-            }
-        } else if (choiceSrc == 2) {
-            if (choiceN == 1) {
-                printData("users", users);
-                System.out.print("Enter username to search: ");
-                String target = in.nextLine();
-                target = target.toLowerCase();
-                int index = InterpolationSearch.searchString(users, target);
-                if (index < 0) {
-                    System.out.println("\nUser not found\n");
-                } else {
-                    System.out.println(datas.get("users").get(index) + " at index " + index+"\n");
-                }
-            } else if (choiceN == 2) {
-                printData("products", Arrays.stream(products).boxed().toArray(Integer[]::new));
-                System.out.print("Enter product price to search: ");
-                int target = in.nextInt();
-                in.nextLine();
-                int index = InterpolationSearch.searchInt(products, target);
-                if (index < 0) {
-                    System.out.println("\nProduct not found\n");
-                } else {
-                    System.out.println(
-                            "Id     : " + datas.get("products").get(index).get("id") +
-                                    "\nName   : " + datas.get("products").get(index).get("name") +
-                                    "\nPrice  : " + datas.get("products").get(index).get("price") +
-                                    "\nAt index " + index+"\n"
-                    );
-                }
-            }
-        }
-    }
-
-    static <T> void printData(String title, T[] data) {
-        int i = 0;
-        System.out.printf("Data %s:\n",title);
-        for (T n : data) {
-            i++;
-            System.out.printf("%2d. %-14s", i, "[" + n + "]");
-            if (i % 5 == 0) System.out.println();
-        }
-        System.out.println();
-    }
 
     static boolean homeMenu(Scanner in, GetData test, GetData4 data4) {
         JsonNode datas = test.getData();
@@ -157,19 +29,19 @@ public class DemoMain {
         }
 
         System.out.println("=== HOME MENU ===");
-        System.out.println("1. Show like with ascending.\n2. Show like with descending.\n3. Search data.\n4. Exit");
-        System.out.print("Select option (1-4): ");
+        System.out.println("1. Show like with ascending.\n2. Show like with descending.\n3. Search data.\n4. Product Sales\n5. Exit");
+        System.out.print("Select option (1-5): ");
         int option = in.nextInt();
         in.nextLine();
 
         String sort;
         if (option == 1) {
             sort = "Ascending";
-            OptionSort(in, sort);
+            OptionController.OptionSort(in, sort, data, name);
             return true;
         } else if (option == 2) {
             sort = "Descending";
-            OptionSort(in, sort);
+            OptionController.OptionSort(in, sort, data, name);
             return true;
         } else if (option == 3) {
             JsonNode datass = data4.getData();
@@ -185,9 +57,40 @@ public class DemoMain {
                 products[i] = productNode.get(i).get("price").asInt();
             }
 
-            OptionSearch(in, datass);
+            OptionController.OptionSearch(in, datass, users, products);
             return true;
         } else if (option == 4) {
+            JsonNode datass = data4.getData();
+            JsonNode productNode = datass.get("products");
+            products = new int[productNode.size()];
+            String[] name = new String[productNode.size()];
+            for (int i = 0; i < productNode.size(); i++) {
+                products[i] = productNode.get(i).get("price").asInt();
+                name[i] = productNode.get(i).get("name").asText();
+            }
+            Arrays.sort(name);
+
+            OptionController.printData("Name product", name);
+
+            System.out.print("Enter name product to search: ");
+            String target = in.nextLine();
+
+            int index = BinarySearch.searchString(name, target);
+
+            System.out.printf("\nName: %s | Price: %d\n", name[index], products[index]);
+            System.out.print("Enter total product: ");
+            int totalP = in.nextInt();
+
+            int total = products[index] * totalP;
+
+            System.out.print("Total price: "+ total + "\nEnter cash in: ");
+            int cashIn = in.nextInt();
+            in.nextLine();
+
+            GreedyCoinChange.coin(total, cashIn);
+
+            return true;
+        } else if (option == 5) {
             System.out.println("Exit the program");
             return false;
         } else {
