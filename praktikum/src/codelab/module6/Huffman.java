@@ -22,14 +22,13 @@ class HuffmanCoding {
     }
 
     static void printCodes(Node root, String code) {
-        // Daun: node tanpa anak berisi karakter
         if (root.left == null && root.right == null) {
             System.out.println(root.ch + " = " + code);
             return;
         }
 
-        printCodes(root.left, code + "0");    // cabang kiri diberi bit 0
-        printCodes(root.right, code + "1");   // cabang kanan diberi bit 1
+        printCodes(root.left, code + "0");
+        printCodes(root.right, code + "1");
     }
 }
 
