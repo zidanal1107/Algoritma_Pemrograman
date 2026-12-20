@@ -5,6 +5,7 @@ import demo.data.GetData;
 import demo.data.GetData4;
 import demo.module4.BinarySearch;
 import demo.module5.GreedyCoinChange;
+import demo.module6.Huffman;
 
 import java.util.Arrays;
 import java.util.InputMismatchException;
@@ -29,7 +30,8 @@ public class DemoMain {
         }
 
         System.out.println("=== HOME MENU ===");
-        System.out.println("1. Show like with ascending.\n2. Show like with descending.\n3. Search data.\n4. Product Sales\n5. Exit");
+        System.out.println("1. Show like with ascending.\n2. Show like with descending.\n3. Search data.\n" +
+                "4. Product Sales\n5. Chat Message Compression\n0. Exit");
         System.out.print("Select option (1-5): ");
         int option = in.nextInt();
         in.nextLine();
@@ -91,6 +93,11 @@ public class DemoMain {
 
             return true;
         } else if (option == 5) {
+            System.out.print("Enter chat message: ");
+            String message = in.nextLine();
+            new Huffman().compress(message);
+            return true;
+        } else if (option == 0) {
             System.out.println("Exit the program");
             return false;
         } else {
