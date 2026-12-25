@@ -56,7 +56,7 @@ public class OptionController {
 
     public static void OptionSearch(Scanner in, JsonNode datas, String[] users, int[] products) {
         System.out.println("\n--- Menu Search ---");
-        System.out.println("1. Binary search\n2. Interpolation search\n3. Fibonacci search\n4. Search History");
+        System.out.println("1. Binary search\n2. Interpolation search\n3. Fibonacci search");
         System.out.print("Enter choice: ");
         int choiceSrc = in.nextInt();
         in.nextLine();
@@ -138,40 +138,6 @@ public class OptionController {
                 System.out.println("\nUser not found\n");
             } else {
                 System.out.println(" | "+datas.get("users").get(index) + " at index " + index+"\n");
-            }
-        } else if (choiceSrc == 4) {
-            boolean inSearchMenu = true;
-            while (inSearchMenu) {
-                System.out.println("\n--- Search History ---");
-                System.out.println("1. Add query");
-                System.out.println("2. Search query");
-                System.out.println("3. Show history (sorted)");
-                System.out.println("4. Show tree structure");
-                System.out.println("5. Back");
-                System.out.print("Choose: ");
-                String sub = in.nextLine().trim();
-
-                switch (sub) {
-                    case "1":
-                        System.out.print("Enter query: ");
-                        BST.insert(in.nextLine());
-                        break;
-                    case "2":
-                        System.out.print("Enter query to search: ");
-                        BST.search(in.nextLine());
-                        break;
-                    case "3":
-                        BST.inOrder();
-                        break;
-                    case "4":
-                        BST.printStructure();
-                        break;
-                    case "5":
-                        inSearchMenu = false;
-                        break;
-                    default:
-                        System.out.println("Invalid option.");
-                }
             }
         }
     }

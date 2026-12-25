@@ -3,12 +3,12 @@ package demo.module6;
 import java.util.*;
 
 public class Huffman {
-    private static final int BITS_PER_CHAR = 8;   // original encoding assumed 8 bits per character
+    private static final int BITS_PER_CHAR = 8;
 
     static class Node {
-        char ch;             // meaningful only for leaves
+        char ch;
         int freq;
-        int order;           // creation order, used as tie-breaker for deterministic output
+        int order;
         Node left, right;
 
         Node(char ch, int freq, int order) {
@@ -33,7 +33,6 @@ public class Huffman {
     private final Map<Character, String> codes = new HashMap<>();
     private Node root;
 
-    // Full pipeline: frequencies -> tree -> codes -> compression result
     public void compress(String message) {
         if (message == null || message.trim().isEmpty()) {
             System.out.println("Invalid input: message is empty, nothing to compress.");
@@ -48,7 +47,6 @@ public class Huffman {
         printCompression(message);
     }
 
-    // Step 1: count each character
     private void countFrequencies(String message) {
         for (char c : message.toCharArray()) {
             frequencies.put(c, frequencies.getOrDefault(c, 0) + 1);
@@ -62,7 +60,6 @@ public class Huffman {
         System.out.println();
     }
 
-    // Step 2: build the Huffman tree, always merging the two lowest-frequency nodes
     private void buildTree() {
         PriorityQueue<Node> queue = new PriorityQueue<>(
                 Comparator.<Node>comparingInt(n -> n.freq).thenComparingInt(n -> n.order));
@@ -99,7 +96,6 @@ public class Huffman {
         System.out.println();
     }
 
-    // Label of a node: leaves show their character, internal nodes show the characters they contain
     private String label(Node n) {
         StringBuilder sb = new StringBuilder();
         collectLeaves(n, sb);
@@ -116,7 +112,6 @@ public class Huffman {
         collectLeaves(n.right, sb);
     }
 
-    // Tree printed with indentation: L = left branch (0), R = right branch (1)
     private void printTree(Node n, String indent) {
         if (n.isLeaf()) {
             System.out.println(indent + "'" + n.ch + "' (freq " + n.freq + ")");
@@ -127,10 +122,9 @@ public class Huffman {
         printTree(n.right, indent + "  R-");
     }
 
-    // Step 3: traverse the tree, left = 0 and right = 1
     private void generateCodes() {
         if (root.isLeaf()) {
-            codes.put(root.ch, "0");   // single-character message gets code "0"
+            codes.put(root.ch, "0");
         } else {
             assignCodes(root, "");
         }
@@ -155,7 +149,6 @@ public class Huffman {
         assignCodes(node.right, code + "1");
     }
 
-    // Step 4: compare original size with compressed size
     private void printCompression(String message) {
         int originalBits = message.length() * BITS_PER_CHAR;
         int compressedBits = 0;

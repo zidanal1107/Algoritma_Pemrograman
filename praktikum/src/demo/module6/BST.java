@@ -4,9 +4,8 @@ public class BST {
     private static final int MAX_SIZE = 1024;
     private static final String[] tree = new String[MAX_SIZE];
     private static int count = 0;
-    private static int lastIndex = 0;   // highest occupied index, used for display
+    private static int lastIndex = 0;
 
-    // Returns the normalized query, or null if the input is empty
     private static String normalize(String query) {
         if (query == null || query.trim().isEmpty()) {
             return null;
@@ -14,7 +13,6 @@ public class BST {
         return query.trim().toLowerCase();
     }
 
-    // Inserts a query, showing each comparison step and the final index
     public static boolean insert(String query) {
         String q = normalize(query);
         if (q == null) {
@@ -54,8 +52,11 @@ public class BST {
         return true;
     }
 
-    // Searches for a query, showing the number of comparisons
     public static boolean search(String query) {
+        if (count == 0) {
+            System.out.println("\nTree is empty\n");
+        }
+
         String q = normalize(query);
         if (q == null) {
             System.out.println("Invalid input: empty query.");
@@ -77,7 +78,6 @@ public class BST {
         return false;
     }
 
-    // Prints the tree level by level, with the array index of every position
     public static void printStructure() {
         if (count == 0) {
             System.out.println("Tree is empty.");
@@ -98,7 +98,6 @@ public class BST {
         }
     }
 
-    // In-order traversal: left, node, right. Gives the autocomplete list in alphabetical order.
     public static void inOrder() {
         System.out.print("Search history (sorted): ");
         inOrderRec(1);

@@ -5,6 +5,7 @@ import demo.data.GetData;
 import demo.data.GetData4;
 import demo.module4.BinarySearch;
 import demo.module5.GreedyCoinChange;
+import demo.module6.BST;
 import demo.module6.Huffman;
 
 import java.util.Arrays;
@@ -31,7 +32,7 @@ public class DemoMain {
 
         System.out.println("=== HOME MENU ===");
         System.out.println("1. Show like with ascending.\n2. Show like with descending.\n3. Search data.\n" +
-                "4. Product Sales\n5. Chat Message Compression\n0. Exit");
+                "4. Product Sales\n5. History Searching\n6. Chat Message Compression\n0. Exit");
         System.out.print("Select option (1-5): ");
         int option = in.nextInt();
         in.nextLine();
@@ -85,7 +86,7 @@ public class DemoMain {
 
             int total = products[index] * totalP;
 
-            System.out.print("Total price: "+ total + "\nEnter cash in: ");
+            System.out.print("Total price: " + total + "\nEnter cash in: ");
             int cashIn = in.nextInt();
             in.nextLine();
 
@@ -93,6 +94,36 @@ public class DemoMain {
 
             return true;
         } else if (option == 5) {
+            System.out.println("\n--- Search History ---");
+            System.out.println("1. Add query");
+            System.out.println("2. Search query");
+            System.out.println("3. Show history (sorted)");
+            System.out.println("4. Show tree structure");
+            System.out.println("5. Back");
+            System.out.print("Choose: ");
+            int sub = in.nextInt();
+            in.nextLine();
+
+            switch (sub) {
+                case 1:
+                    System.out.print("Enter query: ");
+                    BST.insert(in.nextLine());
+                    break;
+                case 2:
+                    System.out.print("Enter query to search: ");
+                    BST.search(in.nextLine());
+                    break;
+                case 3:
+                    BST.inOrder();
+                    break;
+                case 4:
+                    BST.printStructure();
+                    break;
+                default:
+                    System.out.println("Invalid option.");
+            }
+            return true;
+        } else if (option == 6) {
             System.out.print("Enter chat message: ");
             String message = in.nextLine();
             new Huffman().compress(message);
